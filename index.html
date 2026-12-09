@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="description" content="A little coloring book. Pick a sheet, tap to color, and save your picture. Your colors stay on this device.">
+  <title>Coloring Book</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="gallery">
+    <header class="book-header"><a class="brand" href="#">✿ <span>Coloring Book</span></a><span class="device-note">Saved on this device</span></header>
+    <section class="library" aria-labelledby="library-title">
+      <h1 id="library-title">What will you color today?</h1>
+      <p class="intro">Pick a page, choose a color, and tap a shape.</p>
+      <div id="pages" class="pages"></div>
+    </section>
+  </main>
+  <main id="editor" hidden>
+    <header class="editor-header">
+      <a class="back button" href="#" aria-label="Back to coloring sheets">‹ <span>Pages</span></a>
+      <h1 id="sheet-title"></h1>
+      <button id="download" class="download" type="button">↓ <span>Save picture</span></button>
+    </header>
+    <div class="editor-meta"><span id="save-status" role="status"></span><button id="fresh" type="button" class="text-button">Start fresh</button></div>
+    <div id="stage" class="stage" aria-label="Coloring picture"><div id="paper" class="paper"></div></div>
+    <div class="zoom-tools" role="group" aria-label="Zoom picture">
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-fit" type="button" aria-label="Fit picture">Fit</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <span id="color-label">Choose a color below</span>
+    </div>
+    <footer class="color-tools">
+      <div id="palette" class="palette" role="group" aria-label="Colors"></div>
+      <div class="tool-row">
+        <button id="undo" type="button" disabled>↶ Undo</button><button id="redo" type="button" disabled>↷ Redo</button>
+        <button id="eraser" type="button" aria-pressed="false">⌫ Erase</button>
+        <label class="custom-color" title="Choose any color">🌈 <span>More colors</span><input id="custom" type="color" value="#9775fa" aria-label="Choose any color"></label>
+      </div>
+    </footer>
+  </main>
+  <dialog id="fresh-dialog" aria-labelledby="fresh-title">
+    <h2 id="fresh-title">Start this page again?</h2><p>This clears its saved colors. Save a picture first if you want to keep it.</p>
+    <form method="dialog"><button value="cancel" autofocus>Keep coloring</button><button id="confirm-fresh" value="clear" class="download">Start fresh</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>This coloring book needs JavaScript turned on in your browser.</noscript>
+</body>
+</html>
